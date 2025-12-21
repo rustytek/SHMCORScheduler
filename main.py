@@ -14,38 +14,50 @@ SCOPES = [
 CALENDAR_ID = 'primary' 
 
 SHIFT_MAP = {
-    # SHMC Shifts
+    # --- SHMC Shifts (Sacred Heart) ---
     'A':  {'start': '06:30', 'end': '15:00', 'location': 'Sacred Heart Medical Center, 101 W 8th Ave, Spokane, WA 99204'},
     'A1': {'start': '06:30', 'end': '15:00', 'location': 'Sacred Heart Medical Center, 101 W 8th Ave, Spokane, WA 99204'},
     'A2': {'start': '06:30', 'end': '15:00', 'location': 'Sacred Heart Medical Center, 101 W 8th Ave, Spokane, WA 99204'},
     'A3': {'start': '06:30', 'end': '15:00', 'location': 'Sacred Heart Medical Center, 101 W 8th Ave, Spokane, WA 99204'},
     'A4': {'start': '06:30', 'end': '15:00', 'location': 'Sacred Heart Medical Center, 101 W 8th Ave, Spokane, WA 99204'},
     'A5': {'start': '06:30', 'end': '15:00', 'location': 'Sacred Heart Medical Center, 101 W 8th Ave, Spokane, WA 99204'},
+    
     'B':  {'start': '06:30', 'end': '17:00', 'location': 'Sacred Heart Medical Center, 101 W 8th Ave, Spokane, WA 99204'},
-    'C':  {'start': '08:30', 'end': '17:00', 'location': 'Sacred Heart Medical Center, 101 W 8th Ave, Spokane, WA 99204'}, 
     
-    'L':  {'start': '14:30', 'end': '23:00', 'location': 'Sacred Heart Medical Center, 101 W 8th Ave, Spokane, WA 99204'},
-    'L1': {'start': '14:30', 'end': '23:00', 'location': 'Sacred Heart Medical Center, 101 W 8th Ave, Spokane, WA 99204'},
-    'L2': {'start': '14:30', 'end': '23:00', 'location': 'Sacred Heart Medical Center, 101 W 8th Ave, Spokane, WA 99204'},
-    'L3': {'start': '14:30', 'end': '23:00', 'location': 'Sacred Heart Medical Center, 101 W 8th Ave, Spokane, WA 99204'},
+    'C':  {'start': '06:30', 'end': '19:00', 'location': 'Sacred Heart Medical Center, 101 W 8th Ave, Spokane, WA 99204'},
+    'C1': {'start': '06:30', 'end': '19:00', 'location': 'Sacred Heart Medical Center, 101 W 8th Ave, Spokane, WA 99204'},
     
-    'N':  {'start': '22:30', 'end': '07:00', 'location': 'Sacred Heart Medical Center, 101 W 8th Ave, Spokane, WA 99204'}, 
-    'F':  {'start': '07:00', 'end': '15:30', 'location': 'Sacred Heart Medical Center, 101 W 8th Ave, Spokane, WA 99204'},
-    'R':  {'start': '08:00', 'end': '16:30', 'location': 'Sacred Heart Medical Center, 101 W 8th Ave, Spokane, WA 99204'},
-    
-    # New / Special Shifts
+    'D':  {'start': '11:00', 'end': '23:00', 'location': 'Sacred Heart Medical Center, 101 W 8th Ave, Spokane, WA 99204'},
+    'E':  {'start': '14:30', 'end': '23:00', 'location': 'Sacred Heart Medical Center, 101 W 8th Ave, Spokane, WA 99204'},
+    'H':  {'start': '08:30', 'end': '12:30', 'location': 'Sacred Heart Medical Center, 101 W 8th Ave, Spokane, WA 99204'},
     'J':  {'start': '18:30', 'end': '07:00', 'location': 'Sacred Heart Medical Center, 101 W 8th Ave, Spokane, WA 99204'},
-    'Y':  {'start': '06:30', 'end': '06:30', 'location': 'Sacred Heart Medical Center, 101 W 8th Ave, Spokane, WA 99204'}, # 24hr
-    
-    # On Call Shifts
-    'OC':   {'start': '07:00', 'end': '07:00', 'location': 'Sacred Heart Medical Center, 101 W 8th Ave, Spokane, WA 99204'}, # Providence/SHMC
-    'OCOR': {'start': '07:00', 'end': '07:00', 'location': 'Holy Family Hospital, 5633 N Lidgerwood St, Spokane, WA 99208'}, # Holy Family
+    'P':  {'start': '08:30', 'end': '15:00', 'location': 'Sacred Heart Medical Center, 101 W 8th Ave, Spokane, WA 99204'},
+    'R':  {'start': '08:30', 'end': '17:00', 'location': 'Sacred Heart Medical Center, 101 W 8th Ave, Spokane, WA 99204'},
+    'T':  {'start': '08:30', 'end': '19:00', 'location': 'Sacred Heart Medical Center, 101 W 8th Ave, Spokane, WA 99204'},
+    'Y':  {'start': '06:30', 'end': '06:30', 'location': 'Sacred Heart Medical Center, 101 W 8th Ave, Spokane, WA 99204'}, # 24hr SHMC
 
-    # Variations for Y (HFH) - Mapping common potential clean codes
+    'OC': {'start': '07:00', 'end': '07:00', 'location': 'Sacred Heart Medical Center, 101 W 8th Ave, Spokane, WA 99204'}, # On Call
+
+    # --- HFH Shifts (Holy Family) ---
+    'L':  {'start': '06:30', 'end': '15:00', 'location': 'Holy Family Hospital, 5633 N Lidgerwood St, Spokane, WA 99208'},
+    'L1': {'start': '06:30', 'end': '15:00', 'location': 'Holy Family Hospital, 5633 N Lidgerwood St, Spokane, WA 99208'},
+    'L2': {'start': '06:30', 'end': '15:00', 'location': 'Holy Family Hospital, 5633 N Lidgerwood St, Spokane, WA 99208'},
+    'L3': {'start': '06:30', 'end': '15:00', 'location': 'Holy Family Hospital, 5633 N Lidgerwood St, Spokane, WA 99208'},
+
+    'M':  {'start': '06:30', 'end': '17:00', 'location': 'Holy Family Hospital, 5633 N Lidgerwood St, Spokane, WA 99208'},
+    'M1': {'start': '06:30', 'end': '17:00', 'location': 'Holy Family Hospital, 5633 N Lidgerwood St, Spokane, WA 99208'},
+    
+    'N':  {'start': '06:30', 'end': '19:00', 'location': 'Holy Family Hospital, 5633 N Lidgerwood St, Spokane, WA 99208'},
+    'N2': {'start': '06:30', 'end': '19:00', 'location': 'Holy Family Hospital, 5633 N Lidgerwood St, Spokane, WA 99208'},
+    
+    'F':  {'start': '08:30', 'end': '17:00', 'location': 'Holy Family Hospital, 5633 N Lidgerwood St, Spokane, WA 99208'},
+    
     'Y HF':   {'start': '06:30', 'end': '07:00', 'location': 'Holy Family Hospital, 5633 N Lidgerwood St, Spokane, WA 99208'},
     'Y HFH':  {'start': '06:30', 'end': '07:00', 'location': 'Holy Family Hospital, 5633 N Lidgerwood St, Spokane, WA 99208'},
+    
+    'OCOR': {'start': '07:00', 'end': '07:00', 'location': 'Holy Family Hospital, 5633 N Lidgerwood St, Spokane, WA 99208'}, # On Call
 
-    # Vacation / Off (No time)
+    # --- Vacation / Off ---
     'X':  {'start': 'ALL_DAY', 'end': 'ALL_DAY', 'location': 'Vacation / Off'},
     'G':  {'start': 'ALL_DAY', 'end': 'ALL_DAY', 'location': 'Vacation'},
 }
@@ -177,22 +189,15 @@ def get_sheet_id_from_url(url):
 def get_sheet_data(creds, spreadsheet_id):
     try:
         service = build('sheets', 'v4', credentials=creds)
-        
-        # We'll just grab the first sheet's data. 
-        # Range 'A:ZZ' should cover broadly, or just omit range to get all utilized cells
         sheet = service.spreadsheets()
-        result = sheet.values().get(spreadsheetId=spreadsheet_id, range='Sheet1!A:ZZ').execute() 
-        # If 'Sheet1' might not exist, we could fetch metadata first to get sheet name
-        # Better approach: Get all values from the first visible sheet if possible, or just default range
         
-        # Let's try to get the sheet name first or just assume A:ZZ without sheet name (gets first sheet)
-        # Actually providing no range often gets whole sheet, but "Sheet1" is safer default
-        # Let's try getting metadata first
+        # Get sheet metadata to find the real title of the first sheet
         sheet_metadata = sheet.get(spreadsheetId=spreadsheet_id).execute()
         first_sheet_title = sheet_metadata.get('sheets', '')[0].get('properties', {}).get('title', 'Sheet1')
         
         print(f"Reading from sheet: {first_sheet_title}")
-        result = sheet.values().get(spreadsheetId=spreadsheet_id, range=first_sheet_title).execute()
+        # Use simple range notation which defaults to the whole sheet usually, or just Title
+        result = sheet.values().get(spreadsheetId=spreadsheet_id, range=f"'{first_sheet_title}'!A:ZZ").execute()
         values = result.get('values', [])
         
         if not values:
@@ -313,8 +318,31 @@ def create_calendar_event(service, shift):
     start_dt_iso = datetime.datetime.combine(date_obj, start_time).isoformat()
     end_dt_iso = datetime.datetime.combine(end_date_obj, end_time).isoformat()
     
+    
+    event_summary = f"{shift['original_code']} - Work"
+
+    # --- Duplicate Check ---
+    try:
+        # Search events for the whole day to avoid timezone misses
+        day_start = datetime.datetime.combine(date_obj, datetime.time(0,0)).isoformat() + 'Z'
+        day_end = datetime.datetime.combine(date_obj, datetime.time(23,59)).isoformat() + 'Z'
+        
+        existing = service.events().list(
+            calendarId=CALENDAR_ID,
+            timeMin=day_start,
+            timeMax=day_end,
+            singleEvents=True
+        ).execute()
+        
+        for e in existing.get('items', []):
+            if e.get('summary') == event_summary:
+                print(f"[SKIP] Duplicate event exists for {shift['date']}: {event_summary}")
+                return
+    except Exception as e:
+        print(f"Warning: Could not check for duplicates ({e})")
+
     event = {
-        'summary': f"{shift['original_code']} - Work",
+        'summary': event_summary,
         'location': shift['location'],
         'description': f"Shift Code: {shift['code']}\nUploaded by Schedule Parser",
         'start': {
