@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.spec
+dist/
+build/
+.venv/
+.env
+debug_output.txt
+schedule.csv
+credentials.json
+token.pickle
