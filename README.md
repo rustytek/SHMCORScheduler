@@ -1,73 +1,67 @@
-# Schedule Parser
+# SHMCORScheduler
 
-A Python utility to parse work schedules from Google Sheets and automatically populate them into Google Calendar. It handles complex shift patterns, multiple locations (Sacred Heart & Holy Family), and vacation days.
+SHMCORScheduler is a small, interactive Python utility for copying a personal work schedule from a Google Sheet into the primary Google Calendar. It is tailored to one specific schedule format and a hard-coded set of shift codes, times, and hospital locations; it is not a general-purpose scheduling application.
 
-## Features
-- **Google Sheets Integration**: Directly reads your schedule from a Sheets URL.
-- **Smart Parsing**: Recognizes shift codes (e.g., A, L, M, N) and maps them to specific times and locations.
-- **Dry Run Mode**: Test login and parsing without modifying your calendar.
-- **Local Mode**: Parse a local CSV file for testing.
-- **Duplicate Prevention**: (To be implemented or handled by Calendar API logic).
+## Capabilities
 
----
+- Reads values from the first worksheet of a Google Sheets spreadsheet using the Google Sheets API.
+- Can load a local `schedule.csv` instead of Google Sheets for offline parser testing.
+- Finds a row beginning with `DATE`, reads date columns in `MM/DD/YY` form, and finds the first later row whose first cell contains the supplied user name.
+- Recognizes the hard-coded shift codes in `main.py`, including timed shifts, on-call-style entries, and vacation/off codes.
+- Prints the parsed schedule and writes the same results, plus unknown/skipped codes, to `debug_output.txt`.
+- Supports a Google Sheets dry-run mode that authenticates and parses without creating calendar events.
+- In normal mode, asks for confirmation and then creates events in the user's primary Google Calendar.
+- Performs a simple same-day, exact-summary duplicate check before creating a timed event.
+- Stores OAuth credentials locally so subsequent runs do not always require repeating the browser login.
 
-## 🚀 First-Time Setup (Google Cloud Credentials)
+## Limitations
 
-To use this application, you must first create a "Client ID" and "Client Secret" to allow the app to securely access your Google account. This is free and takes about 2 minutes.
+- There is no packaged executable in this repository. `pyinstaller` is listed as a dependency, but no executable, spec file, or release artifact is tracked here.
+- The parser is highly format-specific. It expects dates in `%m/%d/%y` format, a first-column `DATE` header, and the user's name in the first column.
+- Shift codes, times, locations, calendar selection (`primary`), and time zone (`America/Los_Angeles`) are hard-coded.
+- Duplicate prevention is approximate: it compares exact event summaries within a day query and may not catch all duplicates or variants.
+- Vacation/off codes are parsed, but calendar creation for `ALL_DAY` entries is currently broken by duplicate function definitions in `main.py`.
+- Related latent issues exist for some `Y HF`/`Y HFH` shift variants and shifts whose start and end times are equal; see `AGENTS.md` for details before modifying the parser.
+- There are no automated tests, continuous integration, packaging metadata, or command-line arguments.
+- Network access, a Google account, Google Cloud OAuth credentials, and access permission to the spreadsheet are required for Google Sheets/Calendar modes.
+- `schedule.csv` is not included and is intentionally gitignored because it may contain personal schedule information.
 
-### Step 1: Create a Project
-1.  Go to the [Google Cloud Console](https://console.cloud.google.com/).
-2.  Click the **Select a project** dropdown at the top-left -> **New Project**.
-3.  Enter a name (e.g., `ScheduleParser`) and click **Create**.
-4.  Select your new project.
+## Requirements and setup
 
-### Step 2: Enable APIs
-1.  Search for **"Google Calendar API"** -> Click **ENABLE**.
-2.  Search for **"Google Sheets API"** -> Click **ENABLE**.
+Python 3 is required. Install dependencies from `requirements.txt`:
 
-### Step 3: Configure Consent Screen
-1.  Go to **APIs & Services** > **OAuth consent screen**.
-2.  Select **External** -> **CREATE**.
-3.  Enter App Name: `ScheduleParser`, Support Email: (Your email), Developer Contact: (Your email).
-4.  Click **SAVE AND CONTINUE** through the Scopes and Test Users sections (skip them).
+```bash
+python3 -m venv .venv       # use python -m venv .venv if python3 is unavailable
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
 
-### Step 4: Create Credentials
-1.  Go to **APIs & Services** > **Credentials**.
-2.  Click **+ CREATE CREDENTIALS** > **OAuth client ID**.
-3.  **Application type**: Select **Desktop app**.
-4.  Click **CREATE**.
+For Google access, follow [`GOOGLE_CLOUD_SETUP.md`](./GOOGLE_CLOUD_SETUP.md) to create a Google Cloud OAuth desktop client and enable the Google Calendar and Google Sheets APIs. On first run, the script can prompt for the client ID and client secret and writes them to `credentials.json`; the browser OAuth flow then writes `token.pickle`.
 
-### Step 5: Get Your Keys
-1.  Copy the **Client ID** and **Client Secret**.
-2.  Launch `ScheduleParser.exe`. It will ask you to paste these keys.
+Do not commit `credentials.json`, `token.pickle`, `schedule.csv`, or `debug_output.txt`; they are gitignored and may contain credentials or personal schedule data.
 
----
+## Usage
 
-## How to Run
+Run the script interactively:
 
-### Installation
-1.  Download `ScheduleParser.exe` from the Releases (or `dist` folder).
-2.  Place it in a folder of your choice (e.g., `Documents\ScheduleParser`).
+```bash
+python main.py
+```
 
-### Usage Modes
-When you run the app, you will see a menu:
+The prompt offers three modes:
 
-1.  **Normal Mode (Paste URL)**:
-    - Paste your Google Sheets URL.
-    - The app will log in, read shifts, and ask to add them to your Google Calendar.
+1. **Normal Google Sheets mode**: paste a Google Sheets URL or ID when prompted. After parsing and review, answer `y` to create calendar events.
+2. **Local test mode**: enter `local` or option `2` with a `schedule.csv` file in the current directory. This parses and writes `debug_output.txt` without contacting Google Calendar.
+3. **Google dry-run mode**: enter `test`, `dryrun`, or option `3`, then provide a sheet URL or ID. This uses Google authentication and Sheets access but does not create events.
 
-2.  **Local Test Mode**:
-    - Place a `schedule.csv` file in the same folder.
-    - Select this option to test parsing logic on that local file.
+The script also asks for the user's name as it appears in the first column of the schedule. Matching is case-insensitive substring matching.
 
-3.  **Dry-Run Mode (Login Only)**:
-    - Best for verifying your Google Login and Sheet permissions.
-    - Paste your URL. The app will fetch and parse data but **will NOT create any events**.
+## Development and verification
 
----
+There is no test suite. A cheap syntax check is:
 
-## Files
-- `ScheduleParser.exe`: The main application.
-- `credentials.json`: Stores your Client ID/Secret locally (keep safe!).
-- `token.pickle`: Stores your login sesion so you don't have to log in every time.
-- `debug_output.txt`: A log of what the app found (useful for checking accuracy).
+```bash
+python3 -m compileall main.py   # or python -m compileall main.py inside an activated venv
+```
+
+Manual verification normally uses local mode with a non-sensitive sample CSV, or Google dry-run mode against a test spreadsheet. Do not use real schedule exports or credential files as committed test fixtures.

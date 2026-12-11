@@ -36,7 +36,7 @@ This configures the "Login with Google" screen.
     - **Developer contact information**: Enter your email again.
 4.  Click **SAVE AND CONTINUE**.
 5.  **Scopes**: Skip this page. Scroll down and click **SAVE AND CONTINUE**.
-6.  **Test Users**: Skip this page. Click **SAVE AND CONTINUE**.
+6.  **Test Users**: If the app remains in Testing mode, add the Google account(s) that will use the application. Click **SAVE AND CONTINUE**.
 7.  **Summary**: Click **BACK TO DASHBOARD**.
 
 ## Step 4: Create Credentials
@@ -54,7 +54,7 @@ Now we generate the specific keys for the app.
     - **Your Client ID**
     - **Your Client Secret**
 3.  **COPY THESE** and keep them safe.
-4.  When you run `ScheduleParser.exe` for the first time, it will ask for these. Paste them in.
+4.  When you run the Python application (`python main.py`) for the first time, it will ask for these. Paste them in.
 
 ---
 
